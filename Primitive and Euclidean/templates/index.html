@@ -1,0 +1,72 @@
+
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Math Algorithm Step-by-Step</title>
+    <style>
+        :root { --bg: #f0f2f5; --primary: #4361ee; --accent: #4cc9f0; }
+        body { font-family: 'Segoe UI', sans-serif; background: var(--bg); margin: 40px; }
+        .wrapper { max-width: 1100px; margin: auto; }
+        .header { text-align: center; margin-bottom: 30px; }
+        .input-card { background: white; padding: 30px; border-radius: 15px; box-shadow: 0 10px 25px rgba(0,0,0,0.05); margin-bottom: 30px; }
+        .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .result-card { background: white; padding: 25px; border-radius: 12px; border-top: 5px solid var(--primary); height: fit-content; }
+        .step-box { background: #f8f9fa; border-left: 3px solid var(--accent); padding: 10px; margin: 8px 0; font-family: 'Courier New', monospace; font-size: 0.9em; }
+        input { padding: 12px; border: 1px solid #ddd; border-radius: 8px; width: 150px; margin: 5px; }
+        button { background: var(--primary); color: white; border: none; padding: 12px 30px; border-radius: 8px; cursor: pointer; font-weight: bold; }
+        .root-badge { display: inline-block; background: #e0e7ff; color: #4361ee; padding: 5px 12px; border-radius: 20px; margin: 4px; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div class="wrapper">
+        <div class="header"><h1>Algorithm Step Explorer</h1></div>
+
+        <div class="input-card">
+            <form method="POST">
+                <div style="display: flex; justify-content: space-around; flex-wrap: wrap; align-items: center;">
+                    <div>
+                        <h3>GCD (Euclidean)</h3>
+                        <input type="number" name="num1" placeholder="Number 1" required>
+                        <input type="number" name="num2" placeholder="Number 2" required>
+                    </div>
+                    <div>
+                        <h3>Primitive Roots</h3>
+                        <input type="number" name="prime" placeholder="Prime Modulus" required>
+                    </div>
+                    <button type="submit">Execute Calculations</button>
+                </div>
+            </form>
+        </div>
+
+        {% if results %}
+        <div class="grid">
+            <div class="result-card">
+                <h2>Euclidean Algorithm</h2>
+                <p>Final GCD: <strong>{{ results.gcd.val }}</strong></p>
+                <hr>
+                {% for step in results.gcd.steps %}
+                    <div class="step-box">{{ step }}</div>
+                {% endfor %}
+            </div>
+
+            <div class="result-card">
+                <h2>All Primitive Roots</h2>
+                {% if results.roots.list %}
+                    <p>Total Roots: <strong>{{ results.roots.list|length }}</strong></p>
+                    <div>
+                        {% for r in results.roots.list %}
+                            <span class="root-badge">{{ r }}</span>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+                <hr>
+                {% for step in results.roots.steps %}
+                    <div class="step-box">{{ step }}</div>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>
